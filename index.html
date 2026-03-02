@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Couleurs et Vision - Cours Interactif</title>
+
+<style>
+   .hero{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:40px;
+    border-radius:20px;
+    background: radial-gradient(circle at left, rgba(255,0,0,0.8), transparent 40%),
+                radial-gradient(circle at center, rgba(0,255,0,0.8), transparent 40%),
+                radial-gradient(circle at right, rgba(0,0,255,0.8), transparent 40%),
+                #000;
+    color:white;
+    box-shadow:0 20px 50px rgba(0,0,0,0.6);
+}
+
+.hero-left,
+.hero-right{
+    width:25%;
+    font-size:14px;
+    line-height:1.8;
+}
+
+.hero-right{
+    text-align:right;
+}
+
+.hero-center{
+    width:50%;
+    text-align:center;
+}
+
+.hero-center h1{
+    font-size:38px;
+    font-weight:700;
+    background: linear-gradient(90deg,#00f5ff,#ff00ff);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    text-shadow:0 0 20px rgba(0,255,255,0.6);
+    margin-bottom:10px;
+}
+
+.subtitle{
+    font-size:18px;
+    opacity:0.9;
+}
+    
+/* ======================== ROOT VARIABLES ======================== */
+:root {
+  --rouge: #e53935;
+  --vert: #43a047;
+  --bleu: #1e88e5;
+  --accent: #ffb74d;
+  --dark: #2c3e50;
+  --light: #f9f9f9;
+  --font-primary: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  --shadow-card: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* ======================== BODY ======================== */
+body {
+  margin: 0;
+  font-family: var(--font-primary);
+  background: radial-gradient(circle at top left, rgba(255,0,0,0.08), transparent 40%),
+              radial-gradient(circle at top right, rgba(0,255,0,0.08), transparent 40%),
+              radial-gradient(circle at bottom center, rgba(0,0,255,0.08), transparent 50%),
+              linear-gradient(to bottom, #0f2027, #203a43, #2c5364);
+  color: var(--dark);
+  line-height: 1.7;
+}
+/* ======================== HEADER ======================== */
+header {
+  background: linear-gradient(135deg, var(--rouge), var(--bleu));
+  color: white;
+  padding: 25px 20px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+header h1 {
+  font-size: 2.5rem;
+  margin: 0;
+  letter-spacing: 2px;
+}
+
+header p {
+  font-size: 1rem;
+  margin: 5px 0;
+}
+
+/* ======================== ACADEMIC HEADER ======================== */
+.academic-header {
+  background: linear-gradient(135deg, var(--vert), var(--bleu));
+  color: white;
+  padding: 40px 25px;
+  text-align: center;
+  border-bottom: 5px solid var(--accent);
+  border-radius: 0 0 20px 20px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.academic-header h1 {
+  font-size: 2.2rem;
+  margin-bottom: 15px;
+  letter-spacing: 1px;
+}
+
+.academic-header p {
+  font-size: 1.05rem;
+  margin: 6px 0;
+}
+
+.academic-header strong {
+  color: var(--accent);
+}
+
+/* ======================== NAVIGATION TABS ======================== */
+.nav-tabs {
+  display: flex;
+  justify-content: center;
+  background: white;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  flex-wrap: wrap;
+  margin: 15px 0;
+  border-radius: 12px;
+}
+
+.tab-btn {
+  padding: 12px 25px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-weight: bold;
+  color: var(--dark);
+  transition: all 0.3s ease;
+  border-radius: 8px;
+  margin: 5px;
+}
+
+.tab-btn:hover {
+  background: var(--accent);
+  color: white;
+  transform: translateY(-2px);
+}
+
+.tab-btn.active {
+  background: var(--bleu);
+  color: white;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+}
+
+/* ======================== SECTIONS ======================== */
+.section {
+  display: none;
+  padding: 40px 20px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.section.active {
+  display: block;
+}
+
+/* ======================== CARDS ======================== */
+.card {
+  background: white;
+  padding: 30px;
+  margin-bottom: 25px;
+  border-radius: 18px;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.25s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+}
+
+/* Specific border colors for cards */
+.card[style*="border-left:6px solid #ff9800"] { border-left: 8px solid var(--accent); }
+.card[style*="border-left:6px solid #2196f3"] { border-left: 8px solid var(--bleu); }
+.card[style*="border-left:6px solid #4caf50"] { border-left: 8px solid var(--vert); }
+.card[style*="border-left:6px solid #ff5722"] { border-left: 8px solid var(--rouge); }
+.card[style*="border-left:6px solid #9c27b0"] { border-left: 8px solid var(--accent); }
+.card[style*="border-left:6px solid #3f51b5"] { border-left: 8px solid var(--bleu); }
+.card[style*="border-left:6px solid #009688"] { border-left: 8px solid var(--vert); }
+.card[style*="border-left:6px solid #795548"] { border-left: 8px solid var(--dark); }
+
+/* ======================== IFRAME ======================== */
+iframe {
+  width: 100%;
+  height: 600px;
+  border: 3px solid var(--bleu);
+  border-radius: 15px;
+  transition: transform 0.3s ease;
+}
+
+iframe:hover {
+  transform: scale(1.01);
+}
+
+/* ======================== BUTTON ======================== */
+.btn {
+  background: var(--bleu);
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  background: var(--rouge);
+  transform: translateY(-2px);
+}
+
+/* ======================== QUIZ ======================== */
+.quiz-score {
+  margin-top: 20px;
+  font-weight: bold;
+  font-size: 1.3rem;
+  color: var(--dark);
+}
+
+/* ======================== FOOTER ======================== */
+footer {
+  text-align: center;
+  padding: 30px;
+  background: #f0f0f0;
+  margin-top: 40px;
+  border-top: 3px solid var(--bleu);
+  border-radius: 20px 20px 0 0;
+  font-size: 1rem;
+  color: var(--dark);
+}
+
+/* ======================== SELECT ======================== */
+select {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  margin-right: 10px;
+  transition: border-color 0.3s ease;
+}
+
+select:focus {
+  border-color: var(--bleu);
+  outline: none;
+}
+
+/* ======================== TEXT STYLING ======================== */
+h2 {
+  font-size: 1.8rem;
+  color: var(--bleu);
+  margin-bottom: 18px;
+  font-weight: 600;
+}
+
+p, li {
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+/* ======================== RESPONSIVE ======================== */
+@media(max-width:768px){
+  header h1, .academic-header h1 {
+    font-size: 1.8rem;
+  }
+
+  .card {
+    padding: 20px;
+  }
+
+  .tab-btn {
+    padding: 10px 15px;
+  }
+
+  iframe {
+    height: 450px;
+  }
+}
+#boxResult{
+  margin-top:25px;
+  height:150px;
+  border-radius:15px;
+  transition: all 0.5s ease;
+  box-shadow:0 0 40px rgba(255,255,255,0.3);
+}
+
+input[type="range"]{
+  width:100%;
+  margin-bottom:15px;
+}
+
+#rgbValue{
+  font-weight:bold;
+  margin-top:10px;
+  font-size:18px;
+}
+
+#colorName{
+  font-size:20px;
+  font-weight:bold;
+  margin-top:8px;
+}
+#boxSoustractive {
+  margin-top:20px;
+  height:150px;
+  border-radius:15px;
+  transition: all 0.5s ease;
+  box-shadow:0 0 40px rgba(0,0,0,0.2);
+}
+
+#rgbSoustractive {
+  font-weight:bold;
+  margin-top:10px;
+  font-size:16px;
+}
+</style>
+</head>
+<body>
+<div class="hero">
+
+    <div class="hero-left">
+        <p><strong>Binôme :</strong> Omrane Oussama & Ait Akki Mohamed</p>
+        <p><strong>Encadrement :</strong> Pr. Mahfoud ELFAGRICH</p>
+  
+
+    </div>
+
+    <div class="hero-center">
+        <h1> Projet Pédagogique Numérique</h1>
+        <p class="subtitle"><strong>🌈Couleurs et Vision</strong></p>
+        <p><strong>Année :</strong> 2025-2026</p>
+    </div>
+
+    <div class="hero-right">
+        <p><strong>CRMEF :</strong> Fès</p>
+         <p><strong>Module :</strong> TICE</p>
+         <p><strong>Discipline :</strong> Physique-Chimie</p>
+    </div>
+
+</div>
+
+
+
+<nav class="nav-tabs">
+<button class="tab-btn active" onclick="showSection('intro',event)">Introduction</button>
+<button class="tab-btn" onclick="showSection('cours',event)">Cours</button>
+<button class="tab-btn" onclick="showSection('simulation',event)">Simulation</button>
+<button class="tab-btn" onclick="showSection('quiz',event)">Quiz</button>
+</nav>
+
+<section id="intro" class="section active">
+
+<!-- ================== SITUATION DECLENCHANTE ================== -->
+<div class="card" style="border-left:6px solid #ff9800;">
+<h2>🤔 Situation déclenchante</h2>
+
+<p>
+Regarde l’écran de ton téléphone 📱 ou de la télévision 📺.
+</p>
+
+<p>
+Tu vois beaucoup de couleurs : jaune 💛, violet 💜, rose 💗, blanc 🤍…
+</p>
+
+<p>
+👉 À ton avis, comment toutes ces couleurs apparaissent sur l’écran ?
+</p>
+
+<p>
+Est-ce qu’il existe une lumière différente pour chaque couleur ?
+Ou bien les couleurs se forment-elles autrement ?
+</p>
+
+<p style="font-weight:bold; margin-top:10px;">
+Aujourd’hui, nous allons faire une expérience scientifique 🔬
+pour découvrir la réponse.
+</p>
+</div>
+
+
+<!-- ================== OBJECTIFS ================== -->
+<div class="card" style="border-left:6px solid #2196f3;">
+<h2>🎯 Objectifs du cours</h2>
+
+<ul style="line-height:1.8;">
+<li>🌈 Comprendre que la lumière peut se mélanger</li>
+<li>🔴🟢🔵 Identifier trois couleurs importantes de la lumière</li>
+<li>👁️ Expliquer comment notre œil voit les couleurs</li>
+<li>🧪 Utiliser une simulation interactive pour expérimenter</li>
+</ul>
+
+</div>
+
+
+<!-- ================== IMPORTANCE ================== -->
+<div class="card" style="border-left:6px solid #4caf50;">
+<h2>🌍 Pourquoi ce cours est important ?</h2>
+
+<p>
+Les couleurs sont partout autour de nous :
+</p>
+
+<ul style="line-height:1.8;">
+<li>📱 Téléphones</li>
+<li>📺 Télévisions</li>
+<li>🎮 Jeux vidéo</li>
+<li>🚦 Feux de circulation</li>
+<li>🎨 Peinture et dessins</li>
+</ul>
+
+<p>
+Comprendre les couleurs nous aide à savoir :
+</p>
+
+<ul style="line-height:1.8;">
+<li>💡 Comment fonctionnent les écrans</li>
+<li>👁️ Comment fonctionne notre œil</li>
+<li>🌈 Comment la lumière crée différentes couleurs</li>
+</ul>
+
+</div>
+
+</section>
+<section id="cours" class="section">
+
+<!-- ================== LUMIERE ================== -->
+<div class="card" style="border-left:6px solid #ff5722;">
+<h2>💡 Qu’est-ce que la lumière ?</h2>
+
+<p>
+La lumière est ce qui nous permet de voir les objets autour de nous.
+</p>
+
+<p>
+La lumière du soleil ☀️ ou d’une lampe 💡 éclaire les objets,
+et notre œil reçoit cette lumière.
+</p>
+
+<p style="font-weight:bold;">
+Sans lumière, nous ne pouvons rien voir.
+</p>
+
+</div>
+
+
+<!-- ================== COULEUR ================== -->
+<div class="card" style="border-left:6px solid #9c27b0;">
+<h2>🌈 Qu’est-ce qu’une couleur ?</h2>
+
+<p>
+Une couleur est une lumière que notre œil peut voir.
+</p>
+
+<p>
+La lumière blanche contient plusieurs couleurs.
+</p>
+
+<p>
+Les trois couleurs principales de la lumière sont :
+</p>
+
+<ul style="line-height:1.8;">
+<li>🔴 Rouge</li>
+<li>🟢 Vert</li>
+<li>🔵 Bleu</li>
+</ul>
+
+<p>
+En mélangeant ces trois couleurs, on peut obtenir d’autres couleurs.
+</p>
+
+</div>
+
+
+<!-- ================== MELANGE ================== -->
+<div class="card" style="border-left:6px solid #3f51b5;">
+<h2>🎨 Mélange des couleurs (Synthèse additive)</h2>
+
+<p>
+Quand on mélange des lumières colorées :
+</p>
+
+<ul style="line-height:1.8;">
+<li>🔴 + 🟢 = 🟡 Jaune</li>
+<li>🔴 + 🔵 = 🟣 Magenta</li>
+<li>🟢 + 🔵 = 🔵 Cyan</li>
+<li>🔴 + 🟢 + 🔵 = ⚪ Blanc</li>
+</ul>
+
+<p>
+👉 C’est exactement ce que tu peux observer dans la simulation.
+</p>
+
+</div>
+
+
+<!-- ================== FILTRE ================== -->
+<div class="card" style="border-left:6px solid #009688;">
+<h2>🟩 Qu’est-ce qu’un filtre ?</h2>
+
+<p>
+Un filtre est un objet coloré qui laisse passer une seule couleur
+et bloque les autres.
+</p>
+
+<p>
+Exemple :
+</p>
+
+<ul style="line-height:1.8;">
+<li>Un filtre rouge laisse passer la lumière rouge 🔴</li>
+<li>Il bloque les autres couleurs</li>
+</ul>
+
+<p>
+Dans la simulation, tu peux placer un filtre devant la lumière
+et observer ce qui change.
+</p>
+
+</div>
+
+
+<!-- ================== ROLE OEIL ================== -->
+<div class="card" style="border-left:6px solid #795548;">
+<h2>👁️ Comment notre œil voit les couleurs ?</h2>
+
+<p>
+Dans notre œil, il existe des cellules appelées cônes.
+</p>
+
+<p>
+Il y a trois types de cônes :
+</p>
+
+<ul style="line-height:1.8;">
+<li>🔴 Sensibles au rouge</li>
+<li>🟢 Sensibles au vert</li>
+<li>🔵 Sensibles au bleu</li>
+</ul>
+
+<p>
+Selon la lumière reçue, ces cônes s’activent différemment.
+C’est ainsi que nous voyons les couleurs.
+</p>
+
+</div>
+
+</section>
+<!-- SIMULATION -->
+ <section id="simulation" class="section">
+    <div class="card" style="border-left:6px solid #ff9800;">
+<h2>🧭 Comment utiliser la simulation ?</h2>
+
+<p>Pour bien explorer la simulation de vision des couleurs :</p>
+
+<ol style="line-height:1.8;">
+  <li><strong>Allume les lampes une par une :</strong> commence par la lumière rouge 🔴 et observe ce que l’œil 👁️ perçoit.</li>
+  <li><strong>Allume ensuite la lumière verte 🟢 :</strong> note la couleur vue par l’œil.</li>
+  <li><strong>Mélange rouge 🔴 + vert 🟢 :</strong> quelle couleur apparaît ? Observe attentivement.</li>
+  <li><strong>Allume rouge 🔴 + vert 🟢 + bleu 🔵 :</strong> observe le résultat final et comment l’œil le perçoit.</li>
+</ol>
+
+<p><strong>Conseil :</strong> essaie plusieurs combinaisons et note tes observations pour mieux comprendre la synthèse additive des couleurs.</p>
+</div>
+
+
+<!-- ================= FILTRE ================= -->
+<div class="card" style="border-left:6px solid #009688;">
+<h2>🟩 Expérience avec filtre</h2>
+
+<p><strong>1.</strong> Allume les trois lumières 🔴🟢🔵.</p>
+<p><strong>2.</strong> Place un filtre rouge devant la lumière.</p>
+
+<p>👉 Que voit l’œil ?</p>
+
+<p>
+Le filtre rouge laisse passer seulement la lumière rouge
+et bloque les autres couleurs.
+</p>
+
+<p>
+Essaie avec un filtre vert ou bleu.
+</p>
+</div>
+
+
+<!-- ================= SIMULATION ================= -->
+
+<div class="card">
+<h2>🖥️ Lance la simulation</h2>
+
+<iframe src="https://phet.colorado.edu/sims/html/color-vision/latest/color-vision_fr.html"
+width="100%" height="600px"
+style="border-radius:10px; border:3px solid #2196f3;">
+</iframe>
+</div>
+
+
+<!-- ================= EXPERIENCE INTERACTIVE 3 COULEURS ================= -->
+
+<!-- ================= ETAYAGE SIMPLE ================= -->
+<div class="card" style="border-left:6px solid #4caf50;">
+<h2>🎨 Mini expérience : Synthèse additive RVB</h2>
+
+<p><strong>Choisis les intensités des lumières :</strong></p>
+
+<label>🔴 Rouge</label>
+<input type="range" id="r" min="0" max="100" value="0">
+
+<label>🟢 Vert</label>
+<input type="range" id="g" min="0" max="100" value="0">
+
+<label>🔵 Bleu</label>
+<input type="range" id="b" min="0" max="100" value="0">
+
+<div id="boxResult"></div>
+
+<p id="rgbValue"></p>
+<p id="colorName"></p>
+
+</div>
+<div class="card" style="border-left:6px solid #ff9800;">
+<h2>🎨 Expérience : Synthèse soustractive</h2>
+
+<p><strong>Choisis les couleurs de peinture :</strong></p>
+
+<label>🔵 Cyan</label>
+<input type="range" id="sub_c" min="0" max="100" value="0">
+
+<label>🟣 Magenta</label>
+<input type="range" id="sub_m" min="0" max="100" value="0">
+
+<label>🟡 Jaune</label>
+<input type="range" id="sub_y" min="0" max="100" value="0">
+
+<div id="boxSoustractive"></div>
+<p id="rgbSoustractive"></p>
+</div>
+
+</section>
+<!-- QUIZ -->
+<section id="quiz" class="section">
+
+<div class="card">
+<h2>📝 Quiz Final</h2>
+
+<!-- Q1 -->
+<p><strong>1. La lumière permet de :</strong></p>
+<input type="radio" name="q1" value="1"> Voir les objets<br>
+<input type="radio" name="q1" value="0"> Entendre les sons<br>
+<input type="radio" name="q1" value="0"> Sentir les odeurs<br>
+<p id="f1"></p>
+
+<!-- Q2 -->
+<p><strong>2. Les trois couleurs principales sont :</strong></p>
+<input type="radio" name="q2" value="1"> Rouge, Vert, Bleu<br>
+<input type="radio" name="q2" value="0"> Rouge, Jaune, Bleu<br>
+<input type="radio" name="q2" value="0"> Vert, Jaune, Noir<br>
+<p id="f2"></p>
+
+<!-- Q3 -->
+<p><strong>3. Rouge + Vert donne :</strong></p>
+<input type="radio" name="q3" value="1"> Jaune<br>
+<input type="radio" name="q3" value="0"> Bleu<br>
+<input type="radio" name="q3" value="0"> Noir<br>
+<p id="f3"></p>
+
+<!-- Q4 -->
+<p><strong>4. Rouge + Vert + Bleu donne :</strong></p>
+<input type="radio" name="q4" value="1"> Blanc<br>
+<input type="radio" name="q4" value="0"> Noir<br>
+<input type="radio" name="q4" value="0"> Violet<br>
+<p id="f4"></p>
+
+<!-- Q5 -->
+<p><strong>5. Un filtre rouge laisse passer :</strong></p>
+<input type="radio" name="q5" value="1"> La lumière rouge<br>
+<input type="radio" name="q5" value="0"> Toutes les couleurs<br>
+<input type="radio" name="q5" value="0"> La lumière verte<br>
+<p id="f5"></p>
+
+<!-- Q6 -->
+<p><strong>6. L’œil voit les couleurs grâce aux :</strong></p>
+<input type="radio" name="q6" value="1"> Cônes<br>
+<input type="radio" name="q6" value="0"> Oreilles<br>
+<input type="radio" name="q6" value="0"> Cheveux<br>
+<p id="f6"></p>
+
+<br>
+<button class="btn" onclick="corrigerQuiz()">Corriger</button>
+
+<div class="quiz-score" id="scoreFinal"></div>
+
+</div>
+</section>
+
+<footer>
+<p>CRMEF-Fès | Module Intégration des TICE | 2025-2026</p>
+</footer>
+
+<script>
+function melange3(){
+let colors = [
+document.getElementById("c1").value,
+document.getElementById("c2").value,
+document.getElementById("c3").value
+].filter(c => c!="");
+
+let box = document.getElementById("boxResult");
+let text = document.getElementById("textResult");
+
+if(colors.length < 2){
+text.innerHTML="Choisis au moins deux couleurs.";
+box.style.background="white";
+return;
+}
+
+let unique = [...new Set(colors)];
+
+if(unique.includes("red") && unique.includes("green") && unique.includes("blue")){
+box.style.background="white";
+text.innerHTML="🔴🟢🔵 = ⚪ Blanc";
+}
+else if(unique.includes("red") && unique.includes("green")){
+box.style.background="yellow";
+text.innerHTML="🔴 + 🟢 = 🟡 Jaune";
+}
+else if(unique.includes("red") && unique.includes("blue")){
+box.style.background="magenta";
+text.innerHTML="🔴 + 🔵 = 🟣 Magenta";
+}
+else if(unique.includes("green") && unique.includes("blue")){
+box.style.background="cyan";
+text.innerHTML="🟢 + 🔵 = 🔵 Cyan";
+}
+else{
+box.style.background=unique[0];
+text.innerHTML="Même couleur";
+}
+}
+</script>
+<script>
+function corrigerQuiz(){
+
+let score = 0;
+
+for(let i=1; i<=6; i++){
+
+let q = document.querySelector('input[name="q'+i+'"]:checked');
+let feedback = document.getElementById("f"+i);
+
+if(!q){
+feedback.innerHTML="⚠ Choisis une réponse.";
+feedback.style.color="orange";
+}
+else if(q.value=="1"){
+score++;
+feedback.innerHTML="✅ Bonne réponse !";
+feedback.style.color="green";
+}
+else{
+feedback.innerHTML="❌ Mauvaise réponse.";
+feedback.style.color="red";
+}
+}
+
+document.getElementById("scoreFinal").innerHTML =
+"🎯 Score : " + score + " / 6";
+}
+</script>
+<script>
+function showSection(id, event){
+
+// hide all sections
+document.querySelectorAll('.section')
+.forEach(section => section.classList.remove('active'));
+
+// show selected section
+document.getElementById(id).classList.add('active');
+
+// remove active from buttons
+document.querySelectorAll('.tab-btn')
+.forEach(btn => btn.classList.remove('active'));
+
+// activate clicked button
+if(event){
+event.target.classList.add('active');
+}
+
+// scroll to top
+window.scrollTo({top:0, behavior:'smooth'});
+}
+</script>
+<script>
+let r = document.getElementById("r");
+let g = document.getElementById("g");
+let b = document.getElementById("b");
+
+let box = document.getElementById("boxResult");
+let rgbText = document.getElementById("rgbValue");
+let colorName = document.getElementById("colorName");
+
+function updateColor(){
+
+let red = r.value;
+let green = g.value;
+let blue = b.value;
+
+let rgb = `rgb(${red},${green},${blue})`;
+
+box.style.background = rgb;
+box.style.boxShadow = `0 0 60px ${rgb}`;
+
+rgbText.innerHTML = `Valeur RGB : (${red}, ${green}, ${blue})`;
+
+if(red>200 && green>200 && blue>200){
+colorName.innerHTML="⚪ Blanc";
+}
+else if(red>200 && green>200 && blue<100){
+colorName.innerHTML="🟡 Jaune";
+}
+else if(red>200 && blue>200 && green<100){
+colorName.innerHTML="🟣 Magenta";
+}
+else if(green>200 && blue>200 && red<100){
+colorName.innerHTML="🔵 Cyan";
+}
+else if(red>200 && green<100 && blue<100){
+colorName.innerHTML="🔴 Rouge";
+}
+else if(green>200 && red<100 && blue<100){
+colorName.innerHTML="🟢 Vert";
+}
+else if(blue>200 && red<100 && green<100){
+colorName.innerHTML="🔵 Bleu";
+}
+else{
+colorName.innerHTML="🎨 Couleur mixte";
+}
+
+}
+
+r.addEventListener("input", updateColor);
+g.addEventListener("input", updateColor);
+b.addEventListener("input", updateColor);
+
+updateColor();
+</script>
+<script>
+let sub_c = document.getElementById("sub_c");
+let sub_m = document.getElementById("sub_m");
+let sub_y = document.getElementById("sub_y");
+
+let boxSub = document.getElementById("boxSoustractive");
+let rgbSubText = document.getElementById("rgbSoustractive");
+
+function updateSoustractive(){
+    // Synthèse soustractive CMJ
+    // Base: 255 (blanc), on soustrait la couleur choisie
+    let c = parseInt(sub_c.value);
+    let m = parseInt(sub_m.value);
+    let y = parseInt(sub_y.value);
+
+    let r = 255 - c;
+    let g = 255 - m;
+    let b = 255 - y;
+
+    let rgb = `rgb(${r},${g},${b})`;
+    boxSub.style.background = rgb;
+    boxSub.style.boxShadow = `0 0 50px ${rgb}`;
+    rgbSubText.innerHTML = `Synthèse soustractive CMJ : (${r}, ${g}, ${b})`;
+}
+
+// Event listeners
+sub_c.addEventListener("input", updateSoustractive);
+sub_m.addEventListener("input", updateSoustractive);
+sub_y.addEventListener("input", updateSoustractive);
+
+// Initialize
+updateSoustractive();
+</script>
+
+</body>
+</html>
